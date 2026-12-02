@@ -61,7 +61,7 @@ export async function PUT(request: Request) {
       create: {
         id: "main",
         heroVideoUrl:
-          heroVideoUrl || "https://www.youtube.com/embed/9s2ydfkRz2E",
+          heroVideoUrl ?? "https://www.youtube.com/embed/9s2ydfkRz2E",
         heroTitle,
         heroSubtitle,
         servicesTitle:

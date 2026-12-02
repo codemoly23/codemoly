@@ -49,7 +49,8 @@ export default async function Home() {
     }),
   ]);
 
-  const heroVideoUrl = settings?.heroVideoUrl || "https://www.youtube.com/embed/9s2ydfkRz2E";
+  // Empty in admin settings means "no video" — don't fall back to a default.
+  const heroVideoUrl = settings?.heroVideoUrl?.trim() ?? "";
   const servicesTitle = settings?.servicesTitle || "Intelligent Solutions for Every Business Need";
   const servicesDesc = settings?.servicesDesc || "Transform your operations with our comprehensive suite of AI-powered automation services, designed to optimize efficiency, reduce costs, and drive sustainable growth.";
 

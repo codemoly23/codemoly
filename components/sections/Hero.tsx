@@ -19,7 +19,7 @@ interface HeroProps {
   videoUrl?: string;
 }
 
-const Hero = ({ videoUrl = "https://www.youtube.com/embed/9s2ydfkRz2E" }: HeroProps) => {
+const Hero = ({ videoUrl = "" }: HeroProps) => {
   const [currentFeature, setCurrentFeature] = useState(0);
   const { isOpen, openModal, closeModal } = useFormModal();
 
@@ -258,7 +258,8 @@ const Hero = ({ videoUrl = "https://www.youtube.com/embed/9s2ydfkRz2E" }: HeroPr
             </Button>
           </motion.div>
 
-          {/* Featured Video */}
+          {/* Featured Video (hidden when no URL is set in admin) */}
+          {videoUrl && (
           <motion.div
             className="max-w-6xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
@@ -297,6 +298,7 @@ const Hero = ({ videoUrl = "https://www.youtube.com/embed/9s2ydfkRz2E" }: HeroPr
               Watch how CodeMoly transforms businesses through AI innovation
             </motion.p> */}
           </motion.div>
+          )}
         </div>
       </div>
 
